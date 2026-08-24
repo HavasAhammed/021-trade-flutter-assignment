@@ -4,6 +4,7 @@ import 'package:uuid/uuid.dart';
 import '../../../core/services/storage_service.dart';
 import '../../../core/utils/decimal_money.dart';
 import '../../holdings/data/holdings_notifier.dart';
+import '../../market/data/market_feed_notifier.dart';
 import '../../holdings/domain/holding.dart';
 import '../domain/trade_order.dart';
 

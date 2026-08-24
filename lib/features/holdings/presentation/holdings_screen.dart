@@ -91,7 +91,7 @@ class HoldingsScreen extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Column(
-                      crossAxisAlignment: CrossAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'INVESTED VALUE',
@@ -114,7 +114,7 @@ class HoldingsScreen extends ConsumerWidget {
                       ],
                     ),
                     Column(
-                      crossAxisAlignment: CrossAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
                           'CURRENT VALUE',

@@ -1,30 +1,55 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:trade_021_app/app/app.dart';
+import 'package:trade_021_app/core/services/storage_service.dart';
+import 'package:trade_021_app/features/holdings/domain/holding.dart';
+import 'package:trade_021_app/features/market/data/market_feed_notifier.dart';
+import 'package:trade_021_app/features/trading/domain/trade_order.dart';
+import 'package:trade_021_app/features/watchlist/domain/watchlist.dart';
 
-import 'package:trade_021_app/main.dart';
+class MockStorageService extends StorageService {
+  @override
+  double getWalletBalance() => 1000000.0;
+
+  @override
+  List<Watchlist> getWatchlists() => [
+        Watchlist(
+          id: 'w1',
+          name: 'Nifty 10',
+          symbols: const ['RELIANCE', 'TCS'],
+          createdAt: DateTime.now(),
+        )
+      ];
+
+  @override
+  List<Holding> getHoldings() => [];
+
+  @override
+  List<TradeOrder> getOrders() => [];
+
+  @override
+  int getTickIntervalMs() => 1000;
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('App renders main navigation bar and tabs', (WidgetTester tester) async {
+    final mockStorage = MockStorageService();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storageServiceProvider.overrideWithValue(mockStorage),
+        ],
+        child: const MainNavigationApp(),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Verify main bottom navigation tabs exist
+    expect(find.text('Watchlists'), findsWidgets);
+    expect(find.text('Holdings'), findsOneWidget);
+    expect(find.text('Orders'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
   });
 }

@@ -5,7 +5,6 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../../../core/widgets/flash_container.dart';
 import '../data/market_feed_notifier.dart';
-import '../domain/stock.dart';
 
 class StockTile extends ConsumerWidget {
   final String symbol;
@@ -66,7 +65,7 @@ class StockTile extends ConsumerWidget {
                 // Stock Symbol & Company Name
                 Expanded(
                   child: Column(
-                    crossAxisAlignment: CrossAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
@@ -98,7 +97,7 @@ class StockTile extends ConsumerWidget {
 
                 // Current Price & Change stats
                 Column(
-                  crossAxisAlignment: CrossAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(

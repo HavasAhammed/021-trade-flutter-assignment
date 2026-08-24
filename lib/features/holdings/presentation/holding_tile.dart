@@ -5,6 +5,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../../../core/widgets/flash_container.dart';
 import '../../market/data/market_feed_notifier.dart';
+import '../../market/domain/stock.dart';
 import '../domain/holding.dart';
 
 class HoldingTile extends ConsumerWidget {
@@ -77,7 +78,7 @@ class HoldingTile extends ConsumerWidget {
                       ],
                     ),
                     Column(
-                      crossAxisAlignment: CrossAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
                           MoneyFormatter.formatRupees(currentValue),

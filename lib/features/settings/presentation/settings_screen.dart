@@ -132,6 +132,7 @@ class SettingsScreen extends ConsumerWidget {
             trailing: IconButton(
               icon: Icon(Icons.delete_forever, color: theme.colorScheme.error),
               onPressed: () async {
+                final messenger = ScaffoldMessenger.of(context);
                 final confirm = await showDialog<bool>(
                   context: context,
                   builder: (context) => AlertDialog(
@@ -156,13 +157,13 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 );
 
-                if (confirm == true && context.mounted) {
+                if (confirm == true) {
                   final storage = ref.read(storageServiceProvider);
                   await storage.clearAllData();
                   // Refresh providers
                   ref.read(watchlistProvider.notifier).selectWatchlist('default_wl_1');
                   ref.read(tradingProvider.notifier).resetWallet(AppConstants.initialWalletBalanceRupees);
-                  ScaffoldMessenger.of(context).showSnackBar(
+                  messenger.showSnackBar(
                     const SnackBar(
                       content: Text('Application data successfully reset'),
                     ),

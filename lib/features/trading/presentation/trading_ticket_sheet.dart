@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../../holdings/data/holdings_notifier.dart';
+import '../../holdings/domain/holding.dart';
 import '../../market/data/market_feed_notifier.dart';
 import '../data/trading_notifier.dart';
 import '../domain/trade_order.dart';
@@ -128,7 +129,7 @@ class _TradingTicketSheetState extends ConsumerState<TradingTicketSheet> {
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Sheet Handle & Drag Bar
             Center(
@@ -148,7 +149,7 @@ class _TradingTicketSheetState extends ConsumerState<TradingTicketSheet> {
               children: [
                 Expanded(
                   child: Column(
-                    crossAxisAlignment: CrossAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         _selectedSymbol,
@@ -171,7 +172,7 @@ class _TradingTicketSheetState extends ConsumerState<TradingTicketSheet> {
 
                 // Live Market Price Display
                 Column(
-                  crossAxisAlignment: CrossAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     const Text(
                       'LIVE LTP',
@@ -456,6 +457,8 @@ class _TradingTicketSheetState extends ConsumerState<TradingTicketSheet> {
                 onPressed: _inlineError != null || _quantity <= 0
                     ? null
                     : () async {
+                        final navigator = Navigator.of(context);
+                        final messenger = ScaffoldMessenger.of(context);
                         final notifier = ref.read(tradingProvider.notifier);
                         final result = isBuy
                             ? await notifier.executeBuyOrder(
@@ -469,18 +472,16 @@ class _TradingTicketSheetState extends ConsumerState<TradingTicketSheet> {
                                 executionPriceRupees: currentLtp,
                               );
 
-                        if (mounted) {
-                          Navigator.pop(context);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(result.message),
-                              backgroundColor: result.isSuccess
-                                  ? primaryColor
-                                  : theme.colorScheme.error,
-                              duration: const Duration(seconds: 2),
-                            ),
-                          );
-                        }
+                        navigator.pop();
+                        messenger.showSnackBar(
+                          SnackBar(
+                            content: Text(result.message),
+                            backgroundColor: result.isSuccess
+                                ? primaryColor
+                                : theme.colorScheme.error,
+                            duration: const Duration(seconds: 2),
+                          ),
+                        );
                       },
                 child: Text(
                   '${isBuy ? 'BUY' : 'SELL'} $_selectedSymbol',

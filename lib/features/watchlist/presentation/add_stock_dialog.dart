@@ -193,23 +193,21 @@ class _AddStockDialogState extends ConsumerState<AddStockDialog> {
                           onPressed: isAlreadyAdded
                               ? null
                               : () async {
+                                  final messenger = ScaffoldMessenger.of(context);
                                   final success = await ref
                                       .read(watchlistProvider.notifier)
                                       .addStockToWatchlist(
                                           widget.watchlistId, liveStock.symbol);
 
-                                  if (mounted) {
-                                    if (success) {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            'Added ${liveStock.symbol} to watchlist',
-                                          ),
-                                          duration: const Duration(seconds: 1),
+                                  if (success) {
+                                    messenger.showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          'Added ${liveStock.symbol} to watchlist',
                                         ),
-                                      );
-                                    }
+                                        duration: const Duration(seconds: 1),
+                                      ),
+                                    );
                                   }
                                 },
                         ),
