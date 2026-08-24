@@ -3,12 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/empty_state.dart';
 import '../../market/presentation/stock_tile.dart';
+import '../../trading/domain/trade_order.dart';
 import '../data/watchlist_notifier.dart';
 import 'add_stock_dialog.dart';
 import 'watchlist_dialogs.dart';
 
+typedef TradeTapCallback = void Function(String symbol, {OrderType orderType});
+
 class WatchlistScreen extends ConsumerWidget {
-  final void Function(String symbol) onStockTap;
+  final TradeTapCallback onStockTap;
 
   const WatchlistScreen({
     super.key,
@@ -190,6 +193,8 @@ class WatchlistScreen extends ConsumerWidget {
                         symbol: symbol,
                         reorderIndex: index,
                         onTap: () => onStockTap(symbol),
+                        onTradeTap: (orderType) =>
+                            onStockTap(symbol, orderType: orderType),
                         onRemove: () {
                           notifier.removeStockFromWatchlist(
                               activeWatchlist.id, symbol);

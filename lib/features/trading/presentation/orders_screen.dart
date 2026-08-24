@@ -16,9 +16,7 @@ class OrdersScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Order History'),
-      ),
+      appBar: AppBar(title: const Text('Order History')),
       body: tradingState.orders.isEmpty
           ? const EmptyStateWidget(
               icon: Icons.history,
@@ -31,19 +29,26 @@ class OrdersScreen extends ConsumerWidget {
               itemBuilder: (context, index) {
                 final order = tradingState.orders[index];
                 final isBuy = order.type == OrderType.buy;
-                final tagColor =
-                    isBuy ? AppColors.positiveGreen : AppColors.negativeRed;
+                final tagColor = isBuy
+                    ? AppColors.positiveGreen
+                    : AppColors.negativeRed;
 
                 return ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   leading: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: tagColor.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: tagColor.withValues(alpha: 0.3)),
+                      border: Border.all(
+                        color: tagColor.withValues(alpha: 0.3),
+                      ),
                     ),
                     child: Text(
                       isBuy ? 'BUY' : 'SELL',
@@ -54,7 +59,8 @@ class OrdersScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  title: Row(
+                  title: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         order.symbol,
@@ -63,17 +69,15 @@ class OrdersScreen extends ConsumerWidget {
                           fontSize: 15,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '${order.quantity} Qty @ ${MoneyFormatter.formatRupees(order.executionPriceRupees)}',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.6),
+                      Text(
+                        '${order.quantity} Qty @ ${MoneyFormatter.formatRupees(order.executionPriceRupees)}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.6,
                           ),
-                          overflow: TextOverflow.ellipsis,
                         ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),

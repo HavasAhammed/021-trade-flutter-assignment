@@ -5,11 +5,14 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../trading/data/trading_notifier.dart';
+import '../../trading/domain/trade_order.dart';
 import '../data/holdings_notifier.dart';
 import 'holding_tile.dart';
 
+typedef TradeTapCallback = void Function(String symbol, {OrderType orderType});
+
 class HoldingsScreen extends ConsumerWidget {
-  final void Function(String symbol) onHoldingTap;
+  final TradeTapCallback onHoldingTap;
 
   const HoldingsScreen({
     super.key,
@@ -260,6 +263,8 @@ class HoldingsScreen extends ConsumerWidget {
                       return HoldingTile(
                         holding: holding,
                         onTap: () => onHoldingTap(holding.symbol),
+                        onTradeTap: (orderType) =>
+                            onHoldingTap(holding.symbol, orderType: orderType),
                       );
                     },
                   ),

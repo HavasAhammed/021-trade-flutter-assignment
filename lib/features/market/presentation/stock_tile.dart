@@ -4,11 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/money_formatter.dart';
 import '../../../core/widgets/flash_container.dart';
+import '../../trading/domain/trade_order.dart';
 import '../data/market_feed_notifier.dart';
 
 class StockTile extends ConsumerWidget {
   final String symbol;
   final VoidCallback? onTap;
+  final void Function(OrderType orderType)? onTradeTap;
   final VoidCallback? onRemove;
   final int? reorderIndex;
 
@@ -16,6 +18,7 @@ class StockTile extends ConsumerWidget {
     super.key,
     required this.symbol,
     this.onTap,
+    this.onTradeTap,
     this.onRemove,
     this.reorderIndex,
   });
@@ -39,7 +42,7 @@ class StockTile extends ConsumerWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: onTap,
+          onTap: onTap ?? () => onTradeTap?.call(OrderType.buy),
           borderRadius: BorderRadius.circular(8),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -93,7 +96,7 @@ class StockTile extends ConsumerWidget {
                   ),
                 ),
 
-                const SizedBox(width: 12),
+                const SizedBox(width: 8),
 
                 // Current Price & Change stats
                 Column(
@@ -134,9 +137,60 @@ class StockTile extends ConsumerWidget {
                   ],
                 ),
 
+                // Quick BUY / SELL Action Buttons
+                if (onTradeTap != null) ...[
+                  const SizedBox(width: 10),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      InkWell(
+                        onTap: () => onTradeTap!(OrderType.buy),
+                        borderRadius: BorderRadius.circular(4),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: AppColors.positiveGreen,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: const Text(
+                            'BUY',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      InkWell(
+                        onTap: () => onTradeTap!(OrderType.sell),
+                        borderRadius: BorderRadius.circular(4),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: AppColors.negativeRed,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: const Text(
+                            'SELL',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+
                 // Optional Dismiss/Remove icon
                 if (onRemove != null) ...[
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 4),
                   IconButton(
                     icon: Icon(
                       Icons.close,

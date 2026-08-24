@@ -6,16 +6,19 @@ import '../../../core/utils/money_formatter.dart';
 import '../../../core/widgets/flash_container.dart';
 import '../../market/data/market_feed_notifier.dart';
 import '../../market/domain/stock.dart';
+import '../../trading/domain/trade_order.dart';
 import '../domain/holding.dart';
 
 class HoldingTile extends ConsumerWidget {
   final Holding holding;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final void Function(OrderType orderType)? onTradeTap;
 
   const HoldingTile({
     super.key,
     required this.holding,
-    required this.onTap,
+    this.onTap,
+    this.onTradeTap,
   });
 
   @override
@@ -37,13 +40,13 @@ class HoldingTile extends ConsumerWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: onTap,
+          onTap: onTap ?? () => onTradeTap?.call(OrderType.buy),
           borderRadius: BorderRadius.circular(10),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Column(
               children: [
-                // Top Row: Symbol, Quantity & Live Value
+                // Top Row: Symbol, Quantity, Live Value & Quick Buy/Sell
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -77,24 +80,77 @@ class HoldingTile extends ConsumerWidget {
                         ),
                       ],
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                    Row(
                       children: [
-                        Text(
-                          MoneyFormatter.formatRupees(currentValue),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              MoneyFormatter.formatRupees(currentValue),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                              ),
+                            ),
+                            Text(
+                              'LTP: ${MoneyFormatter.formatRupees(livePrice)}',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: theme.colorScheme.onSurface
+                                    .withValues(alpha: 0.5),
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          'LTP: ${MoneyFormatter.formatRupees(livePrice)}',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.5),
+                        if (onTradeTap != null) ...[
+                          const SizedBox(width: 10),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              InkWell(
+                                onTap: () => onTradeTap!(OrderType.buy),
+                                borderRadius: BorderRadius.circular(4),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.positiveGreen,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: const Text(
+                                    'BUY',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              InkWell(
+                                onTap: () => onTradeTap!(OrderType.sell),
+                                borderRadius: BorderRadius.circular(4),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.negativeRed,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: const Text(
+                                    'SELL',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ],
