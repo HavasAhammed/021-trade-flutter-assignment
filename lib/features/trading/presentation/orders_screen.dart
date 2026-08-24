@@ -64,12 +64,15 @@ class OrdersScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        '${order.quantity} Qty @ ${MoneyFormatter.formatRupees(order.executionPriceRupees)}',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color:
-                              theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                      Expanded(
+                        child: Text(
+                          '${order.quantity} Qty @ ${MoneyFormatter.formatRupees(order.executionPriceRupees)}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: theme.colorScheme.onSurface
+                                .withValues(alpha: 0.6),
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],
